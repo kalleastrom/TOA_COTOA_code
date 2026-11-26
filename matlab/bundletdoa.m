@@ -43,7 +43,7 @@ for kkk = 1:10;
     elseif 0,
         dz = -jac\res;
     else
-        dz = -(jac'*jac + 10^(1)*speye(size(jac,2)))\(jac'*res);
+        dz = -(jac'*jac + 10^(-5)*speye(size(jac,2)))\(jac'*res);
     end
     [xtn,ytn,otn]=updatexy(xt,yt,ot,dz);
     [res2,jac2]=calcresandjac(D,I,J,xtn,ytn,otn);
