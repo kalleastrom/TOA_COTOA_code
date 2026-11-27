@@ -23,7 +23,7 @@ inliers = gt.inlmatrix;
 %% LM optimization
 debug = 1;
 tic;
-[xopt,yopt,oopt,res,jac]=tdoa_3D_bundle(d,xt,yt,ot,inliers);
+[xopt,yopt,oopt,res,jac]=tdoa_3D_bundle(d,xt,yt,ot,inliers,debug);
 toc
 
 %% Evaluate
@@ -57,7 +57,7 @@ inliers = gt.inlmatrix;
 %% LM optimization
 debug = 1;
 tic;
-[xopt,yopt,oopt,res,jac]=tdoa_3D_bundle_constant_offset(d,xt,yt,ot,inliers);
+[xopt,yopt,oopt,res,jac]=tdoa_3D_bundle_constant_offset(d,xt,yt,ot,inliers,debug);
 toc
 
 %% Evaluate
@@ -90,7 +90,7 @@ inliers = gt.inlmatrix;
 %% LM optimization
 debug = 1;
 tic;
-[xopt,yopt,res,jac]=toa_3D_bundle(d,xt,yt,inliers);
+[xopt,yopt,res,jac]=toa_3D_bundle(d,xt,yt,inliers,debug);
 toc
 
 %% Evaluate
@@ -98,5 +98,4 @@ toc
 disp(['Norm of residuals: ' num2str(norm(res))]);
 disp(['Norm of gradient: ' num2str(norm(res'*jac))]);
 %log(svd(full(jac)))'
-
 
